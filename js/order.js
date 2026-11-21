@@ -5,6 +5,7 @@
 
 (function () {
   const C = SITE_CONFIG;
+  const E = C.earliestSlot || { lunch: "00:00", evening: "00:00" };
   const CART_KEY = "chengdu-cart-v1";
 
   /* ---------- 工具 ---------- */
@@ -243,8 +244,10 @@
     const slots = [];
     ranges.forEach(([open, close]) => {
       const lastSlot = toMin(close) - C.ordering.lastOrderBeforeClose;
+      // 午市/晚市各自的最早取餐时间（config.js 的 earliestSlot），更早的不给选
+      const floor = toMin(toMin(open) < 15 * 60 ? E.lunch : E.evening);
       // 从整刻开始（15 分钟对齐）
-      let t = Math.ceil(Math.max(toMin(open), earliest) / 15) * 15;
+      let t = Math.ceil(Math.max(toMin(open), floor, earliest) / 15) * 15;
       for (; t <= lastSlot; t += 15) slots.push(toHM(t));
     });
     return slots;

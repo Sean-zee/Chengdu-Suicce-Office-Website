@@ -7,6 +7,7 @@
   const C = SITE_CONFIG;
   const R = C.reservation;
   if (!R || !R.enabled) return;
+  const E = C.earliestSlot || { lunch: "00:00", evening: "00:00" };
 
   const $ = (id) => document.getElementById(id);
   const overlay = $("reserveOverlay");
@@ -52,7 +53,9 @@
     const slots = [];
     ranges.forEach(([open, close]) => {
       const lastSlot = toMin(close) - R.lastSeatingBeforeClose;
-      let t = Math.ceil(Math.max(toMin(open), earliest) / 15) * 15;
+      // 午市/晚市各自的最早订位时间（config.js 的 earliestSlot），更早的不给选
+      const floor = toMin(toMin(open) < 15 * 60 ? E.lunch : E.evening);
+      let t = Math.ceil(Math.max(toMin(open), floor, earliest) / 15) * 15;
       for (; t <= lastSlot; t += 15) slots.push(toHM(t));
     });
     return slots;
