@@ -48,12 +48,22 @@
   }
 
   /* ---------- 点餐页顶部常驻提示条 ---------- */
+  // 提示条常驻在导航栏下面（滚动时不消失）；其它吸顶元素要让出它的高度
+  function perkHeight() {
+    const el = $("perkBanner");
+    return el && el.classList.contains("visible") ? el.offsetHeight : 0;
+  }
   function renderPerkBanner() {
     const el = $("perkBanner");
     const p = C.mainDishRiceOffer;
     if (!el || !p || !p.enabled) return;
     el.textContent = p.text;
     el.classList.add("visible");
+    document.body.classList.add("has-perk");
+    const sync = () => document.documentElement.style.setProperty("--perk-h", perkHeight() + "px");
+    sync();
+    if ("ResizeObserver" in window) new ResizeObserver(sync).observe(el);
+    else window.addEventListener("resize", sync);
   }
   renderPerkBanner();
 
@@ -81,7 +91,7 @@
     $("catNav").querySelectorAll(".cat-chip").forEach((chip) => {
       chip.addEventListener("click", () => {
         const el = $(chip.dataset.target);
-        const y = el.getBoundingClientRect().top + window.scrollY - 150;
+        const y = el.getBoundingClientRect().top + window.scrollY - (150 + perkHeight());
         window.scrollTo({ top: y, behavior: "smooth" });
       });
     });
@@ -216,7 +226,7 @@
     window.addEventListener("scroll", () => {
       let active = 0;
       sections.forEach((sec, i) => {
-        if (sec.getBoundingClientRect().top - 170 <= 0) active = i;
+        if (sec.getBoundingClientRect().top - (170 + perkHeight()) <= 0) active = i;
       });
       chips.forEach((c, i) => c.classList.toggle("active", i === active));
       const chip = chips[active];

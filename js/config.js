@@ -69,19 +69,19 @@ const SITE_CONFIG = {
      startDate / endDate : 显示起止日期，留空 "" = 不限制
      ------------------------------------------------------------ */
   popup: {
-    enabled: false,
-    type: "warning",
-    icon: "🏖️",
-    title: "Fermeture annuelle — vacances d'été",
+    enabled: true,
+    type: "promo",
+    icon: "🎄",
+    title: "Joyeux Noël !",
     lines: [
-      "Toute notre équipe prend des vacances bien méritées !",
-      "Le restaurant sera **fermé du 2 au 6 août**.",
-      "Nous vous attendons de nouveau dès le **7 août** avec plaisir. Bel été à toutes et tous ! ☀️"
+      "Toute l'équipe du **Restaurant Chengdu** vous souhaite de merveilleuses fêtes de fin d'année.",
+      "Le restaurant sera **fermé le 24 et le 25 décembre**, toute la journée.",
+      "Merci de votre fidélité — et à très bientôt !"
     ],
-    buttonText: "J'ai compris",
+    buttonText: "Joyeuses fêtes !",
     buttonLink: "",
     startDate: "",
-    endDate: "2026-08-06"
+    endDate: "2026-12-25"
   },
 
   /* 【大公告板示例 — 特殊闭店通知，需要时替换上面整段】
@@ -136,7 +136,7 @@ const SITE_CONFIG = {
      ④ 特殊闭店日期（这些日子客人无法选择自取时间）
      格式 "年-月-日"，用逗号隔开，例如：["2026-04-13", "2026-04-14"]
      ------------------------------------------------------------ */
-  specialClosures: ["2026-08-02", "2026-08-03", "2026-08-04", "2026-08-05", "2026-08-06"],
+  specialClosures: ["2026-12-24", "2026-12-25"],
 
   /* ------------------------------------------------------------
      ⑤ 在线订单设置

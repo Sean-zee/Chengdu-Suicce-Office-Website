@@ -82,8 +82,17 @@ button { font-family: inherit; cursor: pointer; }
 .perk-banner {
   display: none; text-align: center; font-size: .92rem; font-weight: 600;
   padding: 11px 20px; background: linear-gradient(90deg, #B8860B, var(--gold)); color: #2B2109;
+  position: sticky; top: 72px; z-index: 90;
 }
 .perk-banner.visible { display: block; }
+/* 提示条常驻在导航栏下方；它的高度由 order.js 量出来写进 --perk-h，
+   下面的分类导航条和购物车侧栏整体下移，避免互相遮挡 */
+body.has-perk .cat-nav { top: calc(72px + var(--perk-h, 0px)); }
+body.has-perk .cart-panel { top: calc(140px + var(--perk-h, 0px)); }
+@media (max-width: 720px) {
+  .perk-banner { top: 71px; font-size: .84rem; padding: 8px 14px; }
+  body.has-perk .cat-nav { top: calc(71px + var(--perk-h, 0px)); }
+}
 
 .announce-overlay {
   position: fixed; inset: 0; z-index: 200;
